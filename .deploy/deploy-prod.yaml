@@ -1,0 +1,218 @@
+# lighthouse-flow-go — production deployment
+#
+# Deploy:  tess kubectl -n nla-prod apply -f .deploy/deploy-prod.yaml
+# Secrets: stored in Fidelius — retrieved at pod startup via Microvault sidecar.
+#          See sam.muse.vip.ebay.com/root/nla/production for the secret paths.
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lighthouse-flow-config
+  namespace: nla-prod
+  labels:
+    app: lighthouse-flow
+    application.tess.io/name: nla
+    applicationinstance.tess.io/name: nla-deploy
+  annotations:
+    application.tess.io/name: nla
+    applicationinstance.tess.io/name: nla-deploy
+data:
+  # ── MySQL (prod-db) ───────────────────────────────────────────────────────
+  MYSQL_HOST: 10.248.65.22
+  MYSQL_PORT: "3306"
+  MYSQL_DB: lighthouse_flow
+  MYSQL_USER: lighthouse_flow_user
+
+  # ── n8n (prod) ────────────────────────────────────────────────────────────
+  N8N_BASE_URL: https://cns-n8n.corp.ebay.com
+  N8N_USERNAME: lighthouse_flow
+
+  # ── Redis (prod) ──────────────────────────────────────────────────────────
+  N8N_RESULT_REDIS_HOST: lvs-ntcrd-001.corp.ebay.com
+  N8N_RESULT_REDIS_DB: "4"
+
+  # ── ZTO cron ──────────────────────────────────────────────────────────────
+  ZTO_CRON_INTERVAL_SECONDS: "60"
+
+  # ── RabbitMQ ──────────────────────────────────────────────────────────────
+  RABBITMQ_QUEUE: lh-workflow-event
+
+  # ── Slack ─────────────────────────────────────────────────────────────────
+  SLACK_WORKFLOWS_CHANNEL: "#nse-lighthouse-workflows"
+
+  # ── Proxy (required for external vendor APIs: Meraki, Mist, Slack) ──────────
+  TPROXY_URL: http://httpproxy-tcop.vip.ebay.com:80
+  HTTPS_PROXY: http://httpproxy-tcop.vip.ebay.com:80
+  HTTP_PROXY: http://httpproxy-tcop.vip.ebay.com:80
+  NO_PROXY: nse-proxy-tunnels,*.corp.ebay.com,*.vip.ebay.com,192.168.0.0/16
+
+  # ── Meraki / Mist (prod orgs) ─────────────────────────────────────────────
+  ENABLE_PREFLIGHT_VALIDATION: "true"
+  MERAKI_ORG_ID: "1041745"
+  MIST_ORG_ID: d117a7db-7f75-41c3-aa06-f4f81757b61a
+
+  # ── Fidelius secret paths (resolved at startup via Microvault sidecar) ────
+  MYSQL_PASSWORD_PATH: /nla/lighthouse/mysql_password_prod
+  N8N_PASSWORD_PATH: /nla/lighthouse/n8n-redis-password_prod
+  SLACK_BOT_TOKEN_PATH: /nla/nessie/slack_bot_token
+  SLACK_APP_TOKEN_PATH: /nla/nessie/slack_app_token
+  SLACK_WEBHOOK_URL_PATH: /nla/lighthouse/slack_prod_webhook_url
+  MERAKI_API_KEY_PATH: /nla/lighthouse/meraki_prod_api_token
+  MIST_API_TOKEN_PATH: /nla/lighthouse/mist_prod_api_token
+  # RABBITMQ_URL_PATH: /nla/lighthouse/rabbitmq_url  # uncomment when RabbitMQ is needed
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lighthouse-flow
+  namespace: nla-prod
+  annotations:
+    application.tess.io/name: nla
+    applicationinstance.tess.io/name: nla-deploy
+  labels:
+    name: lighthouse-flow
+    app: lighthouse-flow
+    application.tess.io/name: nla
+    applicationinstance.tess.io/name: nla-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lighthouse-flow
+      name: lighthouse-flow
+  template:
+    metadata:
+      annotations:
+        application.tess.io/name: nla
+        applicationinstance.tess.io/name: nla-deploy
+        io.sherlock.logs/namespace: nla
+        io.sherlock.metrics/hosts: ${data.host}:8080/metrics
+        io.sherlock.metrics/module: prometheus
+        io.sherlock.metrics/namespace: nla
+        io.sherlock.metrics/period: 1m
+        io.sherlock.metrics/timeout: 3s
+        # Microvault sidecar — injects Fidelius secrets at localhost:10000
+        # -metrics-port=8050 moves microvault's metrics server off 8080 (our app port)
+        microvault.tess.io/enabled: "true"
+        microvault.tess.io/args: -metrics-port=8050
+        application.tess.io/managed-secrets: "true"
+      labels:
+        name: lighthouse-flow
+        app: lighthouse-flow
+        application.tess.io/name: nla
+        applicationinstance.tess.io/name: nla-deploy
+    spec:
+      containers:
+        - name: lighthouse-flow
+          image: hub.tess.io/nse/lighthouse-flow:0.1.49
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: lighthouse-flow-config
+          env:
+            - name: TESS_ENVIRONMENT
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels['environment.tess.io/name']
+            - name: APP_INST_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels['applicationinstance.tess.io/name']
+            - name: APP_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels['application.tess.io/name']
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      serviceAccount: psp
+      serviceAccountName: psp
+      terminationGracePeriodSeconds: 30
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lighthouse-flow
+  namespace: nla-prod
+  annotations:
+    application.tess.io/name: nla
+    applicationinstance.tess.io/name: nla-deploy
+  labels:
+    app: lighthouse-flow
+    name: lighthouse-flow
+    application.tess.io/name: nla
+    applicationinstance.tess.io/name: nla-deploy
+spec:
+  type: ClusterIP
+  sessionAffinity: None
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app: lighthouse-flow
+    name: lighthouse-flow
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: lighthouse-flow-egress
+  namespace: nla-prod
+spec:
+  podSelector:
+    matchLabels:
+      app: lighthouse-flow
+  policyTypes:
+    - Egress
+  egress:
+    - ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    - ports:
+        - port: 3306
+          protocol: TCP
+    - ports:
+        - port: 6379
+          protocol: TCP
+    - ports:
+        - port: 443
+          protocol: TCP
+    - ports:
+        - port: 5672
+          protocol: TCP

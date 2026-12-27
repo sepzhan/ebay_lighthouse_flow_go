@@ -1,0 +1,519 @@
+{
+  "name": "zto_maintenance_mist",
+  "version": 2,
+  "first_node_name": "update_zto_maintenance_record_for_mist",
+  "invoke_by": "outer",
+  "status": "saved",
+  "nodes": {
+    "sleep_until_at_plan_end_time": {
+      "action": "sleep_until_at_plan_end_time",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "zto_maintenance_record_id": {
+            "type": "int",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "send_slack_notify_for_general": {
+      "action": "send_slack_notify_for_general",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "blocks": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "generate_slack_blocks_for_mist": {
+      "action": "generate_slack_blocks_for_mist",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "slack_details": {
+            "type": "list",
+            "default": null,
+            "options": []
+          },
+          "business_justification": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "blocks": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "check_disconnected_device_for_mist": {
+      "action": "check_disconnected_device_for_mist",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "after_maintain_result": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "defore_maintain_result": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "slack_details": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "update_zto_maintenance_record_for_mist": {
+      "action": "update_zto_maintenance_record_for_mist",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "zto_maintenance_record_id": {
+            "type": "int",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "zto_maintenance_record_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "zto_maintenance_generate_general_n8n_flow_inputs": {
+      "action": "zto_maintenance_generate_general_n8n_flow_inputs",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "region": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "requester": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "device_name": {
+            "type": "list",
+            "default": null,
+            "options": []
+          },
+          "device_type": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "network_name": {
+            "type": "list",
+            "default": null,
+            "options": []
+          },
+          "maintenance_time": {
+            "type": "int",
+            "default": null,
+            "options": []
+          },
+          "business_justification": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "general_inputs": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "collect_n8n_add_site_or_site_group_to_suppressed_alarms": {
+      "action": "collect_n8n_result",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "traceback": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "trigger_n8n_add_site_or_site_group_to_suppressed_alarms": {
+      "action": "trigger_n8n_flow_general",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "inputs": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "task_name": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "collect_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check": {
+      "action": "collect_n8n_result",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "trigger_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check": {
+      "action": "trigger_n8n_flow_general",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "inputs": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "task_name": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "check_mist_site_not_found": {
+      "action": "check_mist_site_not_found",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "result": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "result"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "site_not_found": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "site_not_found"
+        ]
+      }
+    }
+  },
+  "connections": {
+    "sleep_until_at_plan_end_time": {
+      "input_expressions": {
+        "zto_maintenance_record_id": "{{$Event.data[\"zto_maintenance_record_id\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "trigger_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check",
+          "condition": "{{$Node[\"sleep_until_at_plan_end_time\"].output.status}} == \"ok\"",
+          "description": "maintenance has ended"
+        }
+      ]
+    },
+    "send_slack_notify_for_general": {
+      "input_expressions": {
+        "blocks": "{{$Node[\"generate_slack_blocks_for_mist\"].output.blocks}}"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"send_slack_notify_for_general\"].output.task_id}}",
+          "description": "send slack notify for mist"
+        }
+      ]
+    },
+    "generate_slack_blocks_for_mist": {
+      "input_expressions": {
+        "slack_details": "{{$Node[\"check_disconnected_device_for_mist\"].output.slack_details}}",
+        "business_justification": "{{$Event.data[\"business_justification\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "send_slack_notify_for_general",
+          "condition": "{{$Node[\"generate_slack_blocks_for_mist\"].output.blocks}}",
+          "description": "generate slack blocks for meraki successfully"
+        }
+      ]
+    },
+    "check_disconnected_device_for_mist": {
+      "input_expressions": {
+        "after_maintain_result": "{{$Node[\"collect_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check\"].output.result}}",
+        "defore_maintain_result": "{{$Node[\"collect_n8n_add_site_or_site_group_to_suppressed_alarms\"].output.result}}"
+      },
+      "condition_branches": [
+        {
+          "next": "generate_slack_blocks_for_mist",
+          "condition": "{{$Node[\"check_disconnected_device_for_mist\"].output.slack_details}}",
+          "description": "check disconnected device for mist"
+        },
+        {
+          "next": "good_end",
+          "condition": "not {{$Node[\"check_disconnected_device_for_mist\"].output.slack_details}}",
+          "description": "no disconnected device for mist"
+        }
+      ]
+    },
+    "update_zto_maintenance_record_for_mist": {
+      "input_expressions": {
+        "zto_maintenance_record_id": "{{$Event.data[\"zto_maintenance_record_id\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "zto_maintenance_generate_general_n8n_flow_inputs",
+          "condition": "{{$Node[\"update_zto_maintenance_record_for_mist\"].output.status}}  == \"ok\"",
+          "description": "update zto maintenance record id in db"
+        }
+      ]
+    },
+    "zto_maintenance_generate_general_n8n_flow_inputs": {
+      "input_expressions": {
+        "region": "{{$Event.data[\"region\"]}}",
+        "requester": "{{$Event.data[\"requester\"]}}",
+        "device_name": "{{$Event.data[\"device_name\"]}}",
+        "device_type": "{{$Event.data[\"device_type\"]}}",
+        "network_name": "{{$Event.data[\"network_name\"]}}",
+        "maintenance_time": "{{$Event.data[\"maintenance_time\"]}}",
+        "business_justification": "{{$Event.data[\"business_justification\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "trigger_n8n_add_site_or_site_group_to_suppressed_alarms",
+          "condition": "True",
+          "description": "generate general n8n flow inputs"
+        }
+      ]
+    },
+    "collect_n8n_add_site_or_site_group_to_suppressed_alarms": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"trigger_n8n_add_site_or_site_group_to_suppressed_alarms\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_mist_site_not_found",
+          "condition": "{{$Node[\"collect_n8n_add_site_or_site_group_to_suppressed_alarms\"].output.status}} == \"SUCCESS\"",
+          "description": "n8n add suppressed alarms succeeded — check whether site was found"
+        }
+      ]
+    },
+    "trigger_n8n_add_site_or_site_group_to_suppressed_alarms": {
+      "input_expressions": {
+        "inputs": "{{$Node[\"zto_maintenance_generate_general_n8n_flow_inputs\"].output.general_inputs}}",
+        "task_name": "add_site_or_site_group_to_suppressed_alarms"
+      },
+      "condition_branches": [
+        {
+          "next": "collect_n8n_add_site_or_site_group_to_suppressed_alarms",
+          "condition": "{{$Node[\"trigger_n8n_add_site_or_site_group_to_suppressed_alarms\"].output.task_id}}",
+          "description": "trigger n8n flow for add site or site group to suppressed alarms successfully"
+        }
+      ]
+    },
+    "collect_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"trigger_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_disconnected_device_for_mist",
+          "condition": "{{$Node[\"collect_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check\"].output.status}} == \"SUCCESS\"",
+          "description": "collect n8n flow for remove site or site group to suppressed alarms and liveness check successfully and have some issues"
+        }
+      ]
+    },
+    "trigger_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check": {
+      "input_expressions": {
+        "inputs": "{{$Node[\"zto_maintenance_generate_general_n8n_flow_inputs\"].output.general_inputs}}",
+        "task_name": "remove_site_or_site_group_to_suppressed_alarms_and_liveness_check"
+      },
+      "condition_branches": [
+        {
+          "next": "collect_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check",
+          "condition": "{{$Node[\"trigger_n8n_remove_site_or_site_group_to_suppressed_alarms_and_liveness_check\"].output.task_id}}",
+          "description": "trigger n8n flow for remove site or site group to suppressed alarms and liveness check\n successfully"
+        }
+      ]
+    },
+    "check_mist_site_not_found": {
+      "input_expressions": {
+        "result": "{{$Node[\"collect_n8n_add_site_or_site_group_to_suppressed_alarms\"].output.result}}"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"check_mist_site_not_found\"].output.site_not_found}} == True",
+          "description": "site not found by network name in Mist — cannot suppress alarms"
+        },
+        {
+          "next": "sleep_until_at_plan_end_time",
+          "condition": "{{$Node[\"check_mist_site_not_found\"].output.site_not_found}} != True",
+          "description": "site found — alarms suppressed, wait until maintenance window ends"
+        }
+      ]
+    }
+  },
+  "changes_from_v1": [
+    "collect_n8n_add_site_or_site_group_to_suppressed_alarms: removed Python dict-subscript branch (result[\"detail\"][0]); routes all SUCCESS to new check_mist_site_not_found node",
+    "check_mist_site_not_found: new node (action: check_mist_site_not_found) — inspects result dict in Go, returns site_not_found bool; branches on == True → bad_end, != True → sleep"
+  ]
+}

@@ -1,0 +1,10 @@
+.git
+.env
+.env.local
+.claude
+diagrams
+templates
+scripts
+test.sh
+lighthouse-flow-go
+*.md

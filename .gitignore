@@ -1,0 +1,18 @@
+# Environment / secrets
+.env
+
+# Claude Code workspace files
+.claude/
+
+# Binary
+lighthouse-flow-go
+
+# Go build cache
+*.test
+*.out
+
+# macOS
+.DS_Store
+
+# Git worktrees
+.worktrees/

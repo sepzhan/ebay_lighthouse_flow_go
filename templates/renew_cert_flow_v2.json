@@ -1,0 +1,2542 @@
+{
+  "name": "renew_cert_flow",
+  "version": 2,
+  "first_node_name": "retrieve_serial_number__trigger",
+  "invoke_by": "outer",
+  "status": "saved",
+  "nodes": {
+    "get_MMI": {
+      "action": "collect_result_by_task_id",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "if_MMI_allowed": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "if_MMI_allowed"
+        ]
+      }
+    },
+    "check_MMI": {
+      "action": "check_if_MMI_allowed",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "cr_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "cr_number"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "record_init_info": {
+      "action": "record_init_info",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "old_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "old_expire_time": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number",
+          "hostname",
+          "old_cert_name",
+          "old_expire_time"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "update_cert_name": {
+      "action": "update_cert_name",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "cert_name"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "new_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "new_cert_name"
+        ]
+      }
+    },
+    "check_if_external": {
+      "action": "check_if_external",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "issuer": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "issuer"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "is_external": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "is_external"
+        ]
+      }
+    },
+    "send_slack_notify": {
+      "action": "send_slack_notify",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "channel_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "new_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "channel_id",
+          "hostname",
+          "new_cert_name"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "import_pk__collect": {
+      "action": "import_pk__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success"
+        ]
+      }
+    },
+    "import_pk__trigger": {
+      "action": "import_pk__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "key_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "src_host": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "dest_host": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "key_name",
+          "src_host",
+          "dest_host"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "apply_cert__collect": {
+      "action": "apply_cert__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "request_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          },
+          "cert_content": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success",
+          "cert_content"
+        ]
+      }
+    },
+    "apply_cert__trigger": {
+      "action": "apply_cert__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "csr_content": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "csr_content"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "request_id"
+        ]
+      }
+    },
+    "record_replica_host": {
+      "action": "record_replica_host",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number",
+          "hostname"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "import_cert__collect": {
+      "action": "import_cert__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success"
+        ]
+      }
+    },
+    "import_cert__trigger": {
+      "action": "import_cert__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cert_content": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "new_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "cert_content",
+          "new_cert_name",
+          "hostname"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "record_new_cert_name": {
+      "action": "record_new_cert_name",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "new_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number",
+          "new_cert_name"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "save_config__collect": {
+      "action": "save_config__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success"
+        ]
+      }
+    },
+    "save_config__trigger": {
+      "action": "save_config__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "check_if_need_import_pk": {
+      "action": "check_if_need_import_pk",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number",
+          "hostname"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "if_need_import_pk": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "if_need_import_pk"
+        ]
+      }
+    },
+    "record_after_apply_cert": {
+      "action": "record_after_apply_cert",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "cert_content": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "cert_content",
+          "serial_number"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "activation_cert__collect": {
+      "action": "activation_cert__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_ids": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_ids"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success"
+        ]
+      }
+    },
+    "activation_cert__trigger": {
+      "action": "activation_cert__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "retrieve_info_list": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname",
+          "retrieve_info_list"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_ids": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_ids"
+        ]
+      }
+    },
+    "move_on_after_10_minutes": {
+      "action": "collect_result_by_task_id",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "is_success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "is_success"
+        ]
+      }
+    },
+    "start_to_wait_10_minutes": {
+      "action": "suspend_for_minutes__start",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "minutes": {
+            "type": "int",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "minutes"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "get_info_before_import_pk": {
+      "action": "get_info_before_import_pk",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "src_host": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "new_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "new_cert_name",
+          "src_host"
+        ]
+      }
+    },
+    "record_after_cert_imported": {
+      "action": "record_after_cert_imported",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number",
+          "hostname"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "check_if_request_cert_apply": {
+      "action": "check_if_request_cert_apply",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "if_request_cert_apply": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "if_request_cert_apply"
+        ]
+      }
+    },
+    "record_after_cert_activated": {
+      "action": "record_after_cert_activated",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cr_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number",
+          "hostname",
+          "cr_number"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "retrieve_cert_info__collect": {
+      "action": "retrieve_cert_info__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "ou": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "city": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "state": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "issuer": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "country": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          },
+          "common_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "organization": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "email_address": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "subject_alternative_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success",
+          "ou",
+          "city",
+          "common_name",
+          "email_address",
+          "organization",
+          "state",
+          "country",
+          "subject_alternative_name"
+        ]
+      }
+    },
+    "retrieve_cert_info__trigger": {
+      "action": "retrieve_cert_info__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "partition": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname",
+          "cert_name"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "suspend_for_20_minutes__end": {
+      "action": "suspend_for_minutes__end",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "generate_csr_and_pk__collect": {
+      "action": "generate_csr_and_pk__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          },
+          "csr_content": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success",
+          "csr_content"
+        ]
+      }
+    },
+    "generate_csr_and_pk__trigger": {
+      "action": "generate_csr_and_pk__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "ou": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "city": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "state": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "country": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "common_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "organization": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "email_address": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "subject_alternative_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname",
+          "cert_name",
+          "ou",
+          "city",
+          "common_name",
+          "email_address",
+          "organization",
+          "state",
+          "country",
+          "subject_alternative_name"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "check_if_cert_in_use__collect": {
+      "action": "check_if_cert_in_use__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "in_use": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "in_use"
+        ]
+      }
+    },
+    "check_if_cert_in_use__trigger": {
+      "action": "check_if_cert_in_use__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "partition": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname",
+          "cert_name"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "suspend_for_20_minutes__start": {
+      "action": "suspend_for_minutes__start",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "minutes": {
+            "type": "int",
+            "default": 20,
+            "options": []
+          }
+        },
+        "required_params": [
+          "minutes"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "get_new_cert_from_record_table": {
+      "action": "get_new_cert_from_record_table",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "new_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "new_cert_content": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cert_ready": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "new_cert_content",
+          "new_cert_name",
+          "cert_ready"
+        ]
+      }
+    },
+    "check_if_this_host_cert_updated": {
+      "action": "check_if_this_host_cert_updated",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number",
+          "hostname"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "if_this_host_cert_updated": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "if_this_host_cert_updated"
+        ]
+      }
+    },
+    "retrieve_serial_number__collect": {
+      "action": "retrieve_serial_number__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "serial_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "serial_number"
+        ]
+      }
+    },
+    "retrieve_serial_number__trigger": {
+      "action": "retrieve_serial_number__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "partition": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname",
+          "cert_name"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "after_activation_save_config__collect": {
+      "action": "save_config__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "success"
+        ]
+      }
+    },
+    "after_activation_save_config__trigger": {
+      "action": "save_config__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "send_request_to_get_CR_number_in_snow": {
+      "action": "get_cr_number_in_snow",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "transaction_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "check_if_closed_cr_ticket_successfully": {
+      "action": "check_if_task_done_with_succeed",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "is_success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "is_success"
+        ]
+      }
+    },
+    "get_cr_number_in_snow_for_activation_cert": {
+      "action": "collect_result_by_task_id",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "cr_number": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "transaction_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "cr_number",
+          "transaction_id"
+        ]
+      }
+    },
+    "change_cr_ticket_to_implementation_in_snow": {
+      "action": "change_cr_ticket_to_implementation_in_snow",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "transaction_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "retrieve_infos_for_activation_cert__collect": {
+      "action": "retrieve_infos_for_activation_cert__collect",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "infos_for_activation_cert": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "infos_for_activation_cert"
+        ]
+      }
+    },
+    "retrieve_infos_for_activation_cert__trigger": {
+      "action": "retrieve_infos_for_activation_cert__trigger",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "partition": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "new_cert_name": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname",
+          "cert_name",
+          "new_cert_name",
+          "partition"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "create_cr_ticket_in_snow_for_activation_cert": {
+      "action": "create_cr_ticket_in_snow_for_activation_cert",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "hostname": {
+            "type": "string",
+            "default": null,
+            "options": []
+          },
+          "retrieve_info_list": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "hostname",
+          "retrieve_info_list"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "check_if_closed_cr_ticket_failed_successfully": {
+      "action": "check_if_task_done_with_succeed",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "is_success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "is_success"
+        ]
+      }
+    },
+    "check_if_cr_ticket_change_status_successfully": {
+      "action": "collect_result_by_task_id",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "is_success": {
+            "type": "bool",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "is_success"
+        ]
+      }
+    },
+    "get_transaction_id_in_snow_for_activation_cert": {
+      "action": "collect_result_by_task_id",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "transaction_id"
+        ]
+      }
+    },
+    "close_cr_ticket_in_snow_after_activation_failed": {
+      "action": "close_cr_ticket_in_snow_failed",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "transaction_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    },
+    "close_cr_ticket_in_snow_after_activation_successfully": {
+      "action": "close_cr_ticket_in_snow",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "transaction_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      }
+    }
+  },
+  "connections": {
+    "get_MMI": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"check_MMI\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "change_cr_ticket_to_implementation_in_snow",
+          "condition": "{{$Node[\"get_MMI\"].output.if_MMI_allowed}} == True",
+          "description": "MMI is allowed to move on"
+        },
+        {
+          "next": "start_to_wait_10_minutes",
+          "condition": "{{$Node[\"get_MMI\"].output.if_MMI_allowed}} == False",
+          "description": "MMI is not allowed to move on"
+        }
+      ]
+    },
+    "check_MMI": {
+      "input_expressions": {
+        "cr_number": "{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "get_MMI",
+          "condition": "{{$Node[\"check_MMI\"].output.task_id}} != None",
+          "description": "check MMI status"
+        }
+      ]
+    },
+    "record_init_info": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "old_cert_name": "{{$Event.data[\"cert_name\"]}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}",
+        "old_expire_time": "{{$Event.data[\"expire_time\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "update_cert_name",
+          "condition": "{{$Node[\"record_init_info\"].output.status}} == \"recorded\"",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "update_cert_name": {
+      "input_expressions": {
+        "cert_name": "{{$Node[\"retrieve_cert_info__collect\"].output.common_name}}"
+      },
+      "condition_branches": [
+        {
+          "next": "record_new_cert_name",
+          "condition": "{{$Node[\"update_cert_name\"].output.new_cert_name}} != None",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "check_if_external": {
+      "input_expressions": {
+        "issuer": "{{$Node[\"retrieve_cert_info__collect\"].output.issuer}}"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"check_if_external\"].output.is_external}} == True",
+          "description": "cert issuer does not contain \"ebay\" — external cert, route to bad_end"
+        },
+        {
+          "next": "check_if_this_host_cert_updated",
+          "condition": "{{$Node[\"check_if_external\"].output.is_external}} != True",
+          "description": "cert issuer contains \"ebay\" — eBay-internal cert, proceed with renewal"
+        }
+      ]
+    },
+    "send_slack_notify": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "channel_id": "C04GW0EQLPN",
+        "new_cert_name": "{{$Node[\"get_new_cert_from_record_table\"].output.new_cert_name}}"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"send_slack_notify\"].output.task_id}} != None",
+          "description": "Urgent! failed with activation cert: {{$Node[\"get_new_cert_from_record_table\"].output.new_cert_name}}, on device: {{$Event.data[\"hostname\"]}}."
+        }
+      ]
+    },
+    "import_pk__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"import_pk__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "import_cert__trigger",
+          "condition": "{{$Node[\"import_pk__collect\"].output.success}} == True",
+          "description": "imported pk"
+        }
+      ]
+    },
+    "import_pk__trigger": {
+      "input_expressions": {
+        "key_name": "{{$Node[\"get_info_before_import_pk\"].output.new_cert_name}}",
+        "src_host": "{{$Node[\"get_info_before_import_pk\"].output.src_host}}",
+        "dest_host": "{{$Event.data[\"hostname\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "import_pk__collect",
+          "condition": "{{$Node[\"import_pk__trigger\"].output.task_id}} != None",
+          "description": "trigger task `import_pk`, task_id: {{$Node[\"import_pk__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "apply_cert__collect": {
+      "input_expressions": {
+        "request_id": "{{$Node[\"apply_cert__trigger\"].output.request_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "record_after_apply_cert",
+          "condition": "{{$Node[\"apply_cert__collect\"].output.success}} == True",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "apply_cert__trigger": {
+      "input_expressions": {
+        "csr_content": "{{$Node[\"generate_csr_and_pk__collect\"].output.csr_content}}"
+      },
+      "condition_branches": [
+        {
+          "next": "apply_cert__collect",
+          "condition": "{{$Node[\"apply_cert__trigger\"].output.request_id}} != None",
+          "description": "trigger task `apply_cert`, request_id: {{$Node[\"apply_cert__trigger\"].output.request_id}}"
+        }
+      ]
+    },
+    "record_replica_host": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "get_new_cert_from_record_table",
+          "condition": "{{$Node[\"record_replica_host\"].output.status}} == \"recorded\"",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "import_cert__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"import_cert__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "save_config__trigger",
+          "condition": "{{$Node[\"import_cert__collect\"].output.success}} == True",
+          "description": "imported config"
+        }
+      ]
+    },
+    "import_cert__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "cert_content": "{{$Node[\"get_new_cert_from_record_table\"].output.new_cert_content}}",
+        "new_cert_name": "{{$Node[\"get_new_cert_from_record_table\"].output.new_cert_name}}"
+      },
+      "condition_branches": [
+        {
+          "next": "import_cert__collect",
+          "condition": "{{$Node[\"import_cert__trigger\"].output.task_id}} != None",
+          "description": "trigger task `import_cert`, task_id: {{$Node[\"import_cert__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "record_new_cert_name": {
+      "input_expressions": {
+        "new_cert_name": "{{$Node[\"update_cert_name\"].output.new_cert_name}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "generate_csr_and_pk__trigger",
+          "condition": "{{$Node[\"record_new_cert_name\"].output.status}} == \"recorded\"",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "save_config__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"save_config__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "record_after_cert_imported",
+          "condition": "{{$Node[\"save_config__collect\"].output.success}} == True",
+          "description": "saved config"
+        }
+      ]
+    },
+    "save_config__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "save_config__collect",
+          "condition": "{{$Node[\"save_config__trigger\"].output.task_id}} != None",
+          "description": "trigger task `save_config`, task_id: {{$Node[\"save_config__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "check_if_need_import_pk": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "get_info_before_import_pk",
+          "condition": "{{$Node[\"check_if_need_import_pk\"].output.if_need_import_pk}} == True",
+          "description": "no description be predefined"
+        },
+        {
+          "next": "import_cert__trigger",
+          "condition": "{{$Node[\"check_if_need_import_pk\"].output.if_need_import_pk}} != True",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "record_after_apply_cert": {
+      "input_expressions": {
+        "cert_content": "{{$Node[\"apply_cert__collect\"].output.cert_content}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "get_new_cert_from_record_table",
+          "condition": "{{$Node[\"record_after_apply_cert\"].output.status}} == \"recorded\"",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "activation_cert__collect": {
+      "input_expressions": {
+        "task_ids": "{{$Node[\"activation_cert__trigger\"].output.task_ids}}"
+      },
+      "condition_branches": [
+        {
+          "next": "close_cr_ticket_in_snow_after_activation_failed",
+          "condition": "{{$Node[\"activation_cert__collect\"].output.success}} == False",
+          "description": "activation_cert failed, the cert: {{$Node[\"get_new_cert_from_record_table\"].output.new_cert_name}} is inactive in {{$Event.data[\"hostname\"]}}."
+        },
+        {
+          "next": "after_activation_save_config__trigger",
+          "condition": "{{$Node[\"activation_cert__collect\"].output.success}} == True",
+          "description": "activation_cert finished."
+        }
+      ]
+    },
+    "activation_cert__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "retrieve_info_list": "{{$Node[\"retrieve_infos_for_activation_cert__collect\"].output.infos_for_activation_cert}}"
+      },
+      "condition_branches": [
+        {
+          "next": "activation_cert__collect",
+          "condition": "{{$Node[\"activation_cert__trigger\"].output.task_ids}} != []",
+          "description": "trigger task `activation_cert`, task_ids: {{$Node[\"activation_cert__trigger\"].output.task_ids}}"
+        }
+      ]
+    },
+    "move_on_after_10_minutes": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"start_to_wait_10_minutes\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_MMI",
+          "condition": "True",
+          "description": "waited for 10 minutes already, will check MMI again"
+        }
+      ]
+    },
+    "start_to_wait_10_minutes": {
+      "input_expressions": {
+        "minutes": "10"
+      },
+      "condition_branches": [
+        {
+          "next": "move_on_after_10_minutes",
+          "condition": "{{$Node[\"start_to_wait_10_minutes\"].output.task_id}} != None",
+          "description": "MMI is not allowed right now, will wait for 10 minutes and check MMI again"
+        }
+      ]
+    },
+    "get_info_before_import_pk": {
+      "input_expressions": {
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "import_pk__trigger",
+          "condition": "{{$Node[\"get_info_before_import_pk\"].output.new_cert_name}} != None and {{$Node[\"get_info_before_import_pk\"].output.src_host}} != None",
+          "description": "will import pk from {{$Node[\"get_info_before_import_pk\"].output.src_host}} to{{$Event.data[\"hostname\"]}}"
+        }
+      ]
+    },
+    "record_after_cert_imported": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "retrieve_infos_for_activation_cert__trigger",
+          "condition": "{{$Node[\"record_after_cert_imported\"].output.status}} == \"recorded\"",
+          "description": "congratulation! done with renewing cert: {{$Node[\"get_new_cert_from_record_table\"].output.new_cert_name}}, on device: {{$Event.data[\"hostname\"]}}."
+        }
+      ]
+    },
+    "check_if_request_cert_apply": {
+      "input_expressions": {
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "record_replica_host",
+          "condition": "{{$Node[\"check_if_request_cert_apply\"].output.if_request_cert_apply}} == True",
+          "description": "no description be predefined"
+        },
+        {
+          "next": "record_init_info",
+          "condition": "{{$Node[\"check_if_request_cert_apply\"].output.if_request_cert_apply}} != True",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "record_after_cert_activated": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "cr_number": "{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "good_end",
+          "condition": "{{$Node[\"record_after_cert_activated\"].output.status}} == \"recorded\"",
+          "description": "congratulation! done with activation cert: {{$Node[\"get_new_cert_from_record_table\"].output.new_cert_name}}, on device: {{$Event.data[\"hostname\"]}}."
+        }
+      ]
+    },
+    "retrieve_cert_info__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"retrieve_cert_info__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_if_cert_in_use__trigger",
+          "condition": "{{$Node[\"retrieve_cert_info__collect\"].output.success}} == True",
+          "description": "cert info retrieved."
+        }
+      ]
+    },
+    "retrieve_cert_info__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "cert_name": "{{$Event.data[\"cert_name\"]}}",
+        "partition": "{{$Event.data[\"partition\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "retrieve_cert_info__collect",
+          "condition": "{{$Node[\"retrieve_cert_info__trigger\"].output.task_id}} != None",
+          "description": "trigger task `retrieve_cert_info`, task_id: {{$Node[\"retrieve_cert_info__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "suspend_for_20_minutes__end": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"suspend_for_20_minutes__start\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "get_new_cert_from_record_table",
+          "condition": "{{$Node[\"suspend_for_20_minutes__end\"].output.status}} == \"SUCCESS\"",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "generate_csr_and_pk__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"generate_csr_and_pk__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "apply_cert__trigger",
+          "condition": "{{$Node[\"generate_csr_and_pk__collect\"].output.success}} == True",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "generate_csr_and_pk__trigger": {
+      "input_expressions": {
+        "ou": "{{$Node[\"retrieve_cert_info__collect\"].output.ou}}",
+        "city": "{{$Node[\"retrieve_cert_info__collect\"].output.city}}",
+        "state": "{{$Node[\"retrieve_cert_info__collect\"].output.state}}",
+        "country": "{{$Node[\"retrieve_cert_info__collect\"].output.country}}",
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "cert_name": "{{$Node[\"update_cert_name\"].output.new_cert_name}}",
+        "common_name": "{{$Node[\"retrieve_cert_info__collect\"].output.common_name}}",
+        "organization": "{{$Node[\"retrieve_cert_info__collect\"].output.organization}}",
+        "email_address": "{{$Node[\"retrieve_cert_info__collect\"].output.email_address}}",
+        "subject_alternative_name": "{{$Node[\"retrieve_cert_info__collect\"].output.subject_alternative_name}}"
+      },
+      "condition_branches": [
+        {
+          "next": "generate_csr_and_pk__collect",
+          "condition": "{{$Node[\"generate_csr_and_pk__trigger\"].output.task_id}} != None",
+          "description": "trigger task `generate_csr_and_pk`, task_id: {{$Node[\"generate_csr_and_pk__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "check_if_cert_in_use__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"check_if_cert_in_use__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"check_if_cert_in_use__collect\"].output.in_use}} == False",
+          "description": "cert:{{$Event.data[\"cert_name\"]}} is not in active"
+        },
+        {
+          "next": "check_if_external",
+          "condition": "{{$Node[\"check_if_cert_in_use__collect\"].output.in_use}} == True",
+          "description": "cert:{{$Event.data[\"cert_name\"]}} is in active"
+        }
+      ]
+    },
+    "check_if_cert_in_use__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "cert_name": "{{$Event.data[\"cert_name\"]}}",
+        "partition": "{{$Event.data[\"partition\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_if_cert_in_use__collect",
+          "condition": "{{$Node[\"check_if_cert_in_use__trigger\"].output.task_id}} != None",
+          "description": "trigger task `check_if_cert_in_use`, task_id: {{$Node[\"check_if_cert_in_use__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "suspend_for_20_minutes__start": {
+      "input_expressions": {
+        "minutes": "20"
+      },
+      "condition_branches": [
+        {
+          "next": "suspend_for_20_minutes__end",
+          "condition": "{{$Node[\"suspend_for_20_minutes__start\"].output.task_id}} != None",
+          "description": "trigger task `suspend_for_20_minutes`, task_id: {{$Node[\"retrieve_serial_number__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "get_new_cert_from_record_table": {
+      "input_expressions": {
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_if_need_import_pk",
+          "condition": "{{$Node[\"get_new_cert_from_record_table\"].output.cert_ready}} == True",
+          "description": "source has applied cert — proceed to import on this host"
+        },
+        {
+          "next": "suspend_for_20_minutes__start",
+          "condition": "{{$Node[\"get_new_cert_from_record_table\"].output.cert_ready}} != True",
+          "description": "source has not yet applied cert — wait 20 min and retry"
+        }
+      ]
+    },
+    "check_if_this_host_cert_updated": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "serial_number": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}}"
+      },
+      "condition_branches": [
+        {
+          "next": "good_end",
+          "condition": "{{$Node[\"check_if_this_host_cert_updated\"].output.if_this_host_cert_updated}} == True",
+          "description": "no description be predefined"
+        },
+        {
+          "next": "check_if_request_cert_apply",
+          "condition": "{{$Node[\"check_if_this_host_cert_updated\"].output.if_this_host_cert_updated}} != True",
+          "description": "no description be predefined"
+        }
+      ]
+    },
+    "retrieve_serial_number__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"retrieve_serial_number__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}} == None",
+          "description": "serial_number retrieve failed, the cert: {{$Event.data[\"cert_name\"]}} may not exist in {{$Event.data[\"hostname\"]}}."
+        },
+        {
+          "next": "retrieve_cert_info__trigger",
+          "condition": "{{$Node[\"retrieve_serial_number__collect\"].output.serial_number}} != None",
+          "description": "serial_number retrieved."
+        }
+      ]
+    },
+    "retrieve_serial_number__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "cert_name": "{{$Event.data[\"cert_name\"]}}",
+        "partition": "{{$Event.data[\"partition\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "retrieve_serial_number__collect",
+          "condition": "{{$Node[\"retrieve_serial_number__trigger\"].output.task_id}} != None",
+          "description": "trigger task `retrieve_serial_number`, task_id: {{$Node[\"retrieve_serial_number__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "after_activation_save_config__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"after_activation_save_config__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "close_cr_ticket_in_snow_after_activation_successfully",
+          "condition": "{{$Node[\"after_activation_save_config__collect\"].output.success}} == True",
+          "description": "saved config"
+        }
+      ]
+    },
+    "after_activation_save_config__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "after_activation_save_config__collect",
+          "condition": "{{$Node[\"after_activation_save_config__trigger\"].output.task_id}} != None",
+          "description": "trigger task `after_activation_save_config`, task_id: {{$Node[\"after_activation_save_config__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "send_request_to_get_CR_number_in_snow": {
+      "input_expressions": {
+        "transaction_id": "{{$Node[\"get_transaction_id_in_snow_for_activation_cert\"].output.transaction_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "get_cr_number_in_snow_for_activation_cert",
+          "condition": "{{$Node[\"send_request_to_get_CR_number_in_snow\"].output.task_id}} != None",
+          "description": "trigger task `get_cr_number_in_snow`, task_id: {{$Node[\"send_request_to_get_CR_number_in_snow\"].output.task_id}}"
+        }
+      ]
+    },
+    "check_if_closed_cr_ticket_successfully": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"close_cr_ticket_in_snow_after_activation_successfully\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "record_after_cert_activated",
+          "condition": "{{$Node[\"check_if_closed_cr_ticket_successfully\"].output.is_success}} == True",
+          "description": "The CR:{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}} was closed successfully"
+        }
+      ]
+    },
+    "get_cr_number_in_snow_for_activation_cert": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"send_request_to_get_CR_number_in_snow\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_MMI",
+          "condition": "{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}} != None",
+          "description": "The CR:{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}} for 'Activation Cert' was created successfully"
+        }
+      ]
+    },
+    "change_cr_ticket_to_implementation_in_snow": {
+      "input_expressions": {
+        "transaction_id": "{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.transaction_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_if_cr_ticket_change_status_successfully",
+          "condition": "{{$Node[\"change_cr_ticket_to_implementation_in_snow\"].output.task_id}} != None",
+          "description": "chang CR:{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}} to implementation"
+        }
+      ]
+    },
+    "retrieve_infos_for_activation_cert__collect": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"retrieve_infos_for_activation_cert__trigger\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"retrieve_infos_for_activation_cert__collect\"].output.infos_for_activation_cert}} == []",
+          "description": "infos_for_activation_cert retrieve failed, the cert: {{$Event.data[\"cert_name\"]}} may not exist in {{$Event.data[\"hostname\"]}}."
+        },
+        {
+          "next": "create_cr_ticket_in_snow_for_activation_cert",
+          "condition": "{{$Node[\"retrieve_infos_for_activation_cert__collect\"].output.infos_for_activation_cert}} != []",
+          "description": "infos_for_activation_cert retrieved."
+        }
+      ]
+    },
+    "retrieve_infos_for_activation_cert__trigger": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "cert_name": "{{$Event.data[\"cert_name\"]}}",
+        "partition": "{{$Event.data[\"partition\"]}}",
+        "new_cert_name": "{{$Node[\"get_new_cert_from_record_table\"].output.new_cert_name}}"
+      },
+      "condition_branches": [
+        {
+          "next": "retrieve_infos_for_activation_cert__collect",
+          "condition": "{{$Node[\"retrieve_infos_for_activation_cert__trigger\"].output.task_id}} != None",
+          "description": "trigger task `retrieve_infos_for_activation_cert`, task_id: {{$Node[\"retrieve_infos_for_activation_cert__trigger\"].output.task_id}}"
+        }
+      ]
+    },
+    "create_cr_ticket_in_snow_for_activation_cert": {
+      "input_expressions": {
+        "hostname": "{{$Event.data[\"hostname\"]}}",
+        "retrieve_info_list": "{{$Node[\"retrieve_infos_for_activation_cert__collect\"].output.infos_for_activation_cert}}"
+      },
+      "condition_branches": [
+        {
+          "next": "get_transaction_id_in_snow_for_activation_cert",
+          "condition": "{{$Node[\"create_cr_ticket_in_snow_for_activation_cert\"].output.task_id}} != None",
+          "description": "trigger task `create_cr_ticket_in_snow_for_activation_cert`, task_id: {{$Node[\"create_cr_ticket_in_snow_for_activation_cert\"].output.task_id}}"
+        }
+      ]
+    },
+    "check_if_closed_cr_ticket_failed_successfully": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"close_cr_ticket_in_snow_after_activation_failed\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "send_slack_notify",
+          "condition": "{{$Node[\"check_if_closed_cr_ticket_failed_successfully\"].output.is_success}} == True",
+          "description": "The CR:{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}} was closed successfully"
+        }
+      ]
+    },
+    "check_if_cr_ticket_change_status_successfully": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"change_cr_ticket_to_implementation_in_snow\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "activation_cert__trigger",
+          "condition": "{{$Node[\"check_if_cr_ticket_change_status_successfully\"].output.is_success}} == True",
+          "description": "The CR:{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.cr_number}} for 'Activation Cert' was changed to implementation successfully"
+        }
+      ]
+    },
+    "get_transaction_id_in_snow_for_activation_cert": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"create_cr_ticket_in_snow_for_activation_cert\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "send_request_to_get_CR_number_in_snow",
+          "condition": "{{$Node[\"get_transaction_id_in_snow_for_activation_cert\"].output.transaction_id}} != None",
+          "description": "The CR which transaction_id:{{$Node[\"get_transaction_id_in_snow_for_activation_cert\"].output.transaction_id}} for 'Activation Cert' was created successfully"
+        }
+      ]
+    },
+    "close_cr_ticket_in_snow_after_activation_failed": {
+      "input_expressions": {
+        "transaction_id": "{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.transaction_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_if_closed_cr_ticket_failed_successfully",
+          "condition": "{{$Node[\"close_cr_ticket_in_snow_after_activation_failed\"].output.task_id}} != None",
+          "description": "trigger task `close_cr_ticket_in_snow_after_activation_failed`, task_id: {{$Node[\"close_cr_ticket_in_snow_after_activation_failed\"].output.task_id}}"
+        }
+      ]
+    },
+    "close_cr_ticket_in_snow_after_activation_successfully": {
+      "input_expressions": {
+        "transaction_id": "{{$Node[\"get_cr_number_in_snow_for_activation_cert\"].output.transaction_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "check_if_closed_cr_ticket_successfully",
+          "condition": "{{$Node[\"close_cr_ticket_in_snow_after_activation_successfully\"].output.task_id}} != None",
+          "description": "trigger task `close_cr_ticket_in_snow_after_activation_successfully`, task_id: {{$Node[\"close_cr_ticket_in_snow_after_activation_successfully\"].output.task_id}}"
+        }
+      ]
+    }
+  },
+  "changes_from_v1": [
+    "check_if_external: action changed from local_judge to check_if_external; conditions updated to use output.is_external == True / != True",
+    "get_new_cert_from_record_table: added cert_ready bool to output; conditions updated from Python `in [None, \"\"]` to cert_ready == True / != True"
+  ]
+}

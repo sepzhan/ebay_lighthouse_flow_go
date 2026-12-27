@@ -1,0 +1,194 @@
+# lighthouse-flow-go — pre-prod deployment
+#
+# Deploy:  tess kubectl -n nla-pre-prod apply -f .deploy/deploy-preprod.yaml
+# Secrets: stored in Fidelius — retrieved at pod startup via Microvault sidecar.
+#          See sam.muse.vip.ebay.com/root/nla/production for the secret paths.
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lighthouse-flow-config
+  namespace: nla-pre-prod
+  labels:
+    app: lighthouse-flow
+    application.tess.io/name: nlastaging
+    applicationinstance.tess.io/name: nla-deploy-staging
+  annotations:
+    application.tess.io/name: nlastaging
+    applicationinstance.tess.io/name: nla-deploy-staging
+data:
+  # ── MySQL (dev-db) ────────────────────────────────────────────────────────
+  MYSQL_HOST: nse-proxy-tunnels
+  MYSQL_PORT: "15000"
+  MYSQL_DB: lighthouse_flow
+  MYSQL_USER: lighthouse
+
+  # ── n8n (dev-n8n) ─────────────────────────────────────────────────────────
+  N8N_BASE_URL: http://nse-proxy-tunnels:15004
+  N8N_USERNAME: lighthouse_flow
+
+  # ── Redis (dev-redis) ─────────────────────────────────────────────────────
+  N8N_RESULT_REDIS_HOST: nse-proxy-tunnels
+  N8N_RESULT_REDIS_PORT: "15001"
+  N8N_RESULT_REDIS_DB: "3"
+
+  # ── Proxy ─────────────────────────────────────────────────────────────────
+  TPROXY_URL: http://httpproxy-tcop.vip.ebay.com:80
+  HTTPS_PROXY: http://httpproxy-tcop.vip.ebay.com:80
+  HTTP_PROXY: http://httpproxy-tcop.vip.ebay.com:80
+  NO_PROXY: nse-proxy-tunnels,*.corp.ebay.com,*.vip.ebay.com,192.168.0.0/16
+
+  # ── ZTO cron ──────────────────────────────────────────────────────────────
+  ZTO_CRON_INTERVAL_SECONDS: "60"
+
+  # ── RabbitMQ ──────────────────────────────────────────────────────────────
+  RABBITMQ_QUEUE: lh-workflow-event
+
+  # ── Slack ─────────────────────────────────────────────────────────────────
+  SLACK_WORKFLOWS_CHANNEL: workflows
+
+  # ── Meraki / Mist (dev orgs) ──────────────────────────────────────────────
+  ENABLE_PREFLIGHT_VALIDATION: "false"
+  MERAKI_ORG_ID: "1562452"
+  MIST_ORG_ID: e0f01325-1a7b-47f2-930e-7cdd5b0d4694
+
+  # ── lb-cert-renewal: GNS Ansible (dev) ───────────────────────────────────────
+  GNS_ANSIBLE_URL: https://lvs-gnsab-001.corp.ebay.com
+  CERT_DEFAULT_EMAIL_ADDRESS: dl-ebay-itss-gns-f5@ebay.com
+
+  # ── lb-cert-renewal: MMI (dev) ────────────────────────────────────────────
+  MMI_HOST: https://mmiapi.vip.qa.ebay.com
+
+  # ── Fidelius secret paths (resolved at startup via Microvault sidecar) ────
+  MYSQL_PASSWORD_PATH: /nla/lighthouse-flow/mysql_password
+  N8N_PASSWORD_PATH: /nla/lighthouse-flow/n8n_password
+  SLACK_BOT_TOKEN_PATH: /nla/lighthouse-flow/slack_bot_token
+  SLACK_WEBHOOK_URL_PATH: /nla/lighthouse-flow/slack_webhook_url
+  MERAKI_API_KEY_PATH: /nla/lighthouse-flow/meraki_api_key
+  MIST_API_TOKEN_PATH: /nla/lighthouse-flow/mist_api_token
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lighthouse-flow
+  namespace: nla-pre-prod
+  annotations:
+    application.tess.io/name: nlastaging
+    applicationinstance.tess.io/name: nla-deploy-staging
+  labels:
+    name: lighthouse-flow
+    app: lighthouse-flow
+    application.tess.io/name: nlastaging
+    applicationinstance.tess.io/name: nla-deploy-staging
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: lighthouse-flow
+      name: lighthouse-flow
+  template:
+    metadata:
+      annotations:
+        application.tess.io/managed-secrets: "true"
+        application.tess.io/name: nlastaging
+        applicationinstance.tess.io/name: nla-deploy-staging
+        io.sherlock.logs/namespace: nla-staging
+        io.sherlock.metrics/hosts: ${data.host}:8080/metrics
+        io.sherlock.metrics/module: prometheus
+        io.sherlock.metrics/namespace: nla-staging
+        io.sherlock.metrics/period: 1m
+        io.sherlock.metrics/timeout: 3s
+        microvault.tess.io/args: -metrics-port=8050
+        microvault.tess.io/enabled: "true"
+      labels:
+        name: lighthouse-flow
+        app: lighthouse-flow
+        application.tess.io/name: nlastaging
+        applicationinstance.tess.io/name: nla-deploy-staging
+    spec:
+      containers:
+        - name: lighthouse-flow
+          image: hub.tess.io/nse/lighthouse-flow:0.1.47
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: lighthouse-flow-config
+          env:
+            - name: TESS_ENVIRONMENT
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels['environment.tess.io/name']
+            - name: APP_INST_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels['applicationinstance.tess.io/name']
+            - name: APP_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels['application.tess.io/name']
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 512Mi
+      serviceAccount: psp
+      serviceAccountName: psp
+      terminationGracePeriodSeconds: 30
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lighthouse-flow
+  namespace: nla-pre-prod
+  annotations:
+    application.tess.io/name: nlastaging
+    applicationinstance.tess.io/name: nla-deploy-staging
+  labels:
+    app: lighthouse-flow
+    name: lighthouse-flow
+    application.tess.io/name: nlastaging
+    applicationinstance.tess.io/name: nla-deploy-staging
+spec:
+  type: ClusterIP
+  sessionAffinity: None
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    app: lighthouse-flow
+    name: lighthouse-flow
+

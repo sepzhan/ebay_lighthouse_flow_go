@@ -1,0 +1,424 @@
+{
+  "name": "zto_maintenance_meraki",
+  "version": 2,
+  "first_node_name": "update_zto_maintenance_record_for_meraki",
+  "invoke_by": "outer",
+  "status": "saved",
+  "nodes": {
+    "sleep_until_at_plan_end_time": {
+      "action": "sleep_until_at_plan_end_time",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "zto_maintenance_record_id": {
+            "type": "int",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "send_slack_notify_for_general": {
+      "action": "send_slack_notify_for_general",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "blocks": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "generate_slack_blocks_for_meraki": {
+      "action": "generate_slack_blocks_for_meraki",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "slack_details": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "blocks": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "update_zto_maintenance_record_for_meraki": {
+      "action": "update_zto_maintenance_record_for_meraki",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "zto_maintenance_record_id": {
+            "type": "int",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "zto_maintenance_record_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "status"
+        ]
+      }
+    },
+    "zto_maintenance_generate_general_n8n_flow_inputs": {
+      "action": "zto_maintenance_generate_general_n8n_flow_inputs",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "region": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "requester": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "device_name": {
+            "type": "list",
+            "default": null,
+            "options": []
+          },
+          "device_type": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "network_name": {
+            "type": "list",
+            "default": null,
+            "options": []
+          },
+          "maintenance_time": {
+            "type": "int",
+            "default": null,
+            "options": []
+          },
+          "business_justification": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "general_inputs": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "collect_n8n_update_networks_and_devices_tag_to_maintain": {
+      "action": "collect_n8n_result",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "trigger_n8n_update_networks_and_devices_tag_to_maintain": {
+      "action": "trigger_n8n_flow_general",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "inputs": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "task_name": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check": {
+      "action": "collect_n8n_result",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": [
+          "task_id"
+        ]
+      },
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "status": {
+            "type": "str",
+            "default": null,
+            "options": []
+          },
+          "slack_details": {
+            "type": "list",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    },
+    "trigger_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check": {
+      "action": "trigger_n8n_flow_general",
+      "x_axis": 0,
+      "y_axis": 0,
+      "input_schema": {
+        "properties": {
+          "inputs": {
+            "type": "dict",
+            "default": null,
+            "options": []
+          },
+          "task_name": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      },
+      "output_schema": {
+        "properties": {
+          "task_id": {
+            "type": "str",
+            "default": null,
+            "options": []
+          }
+        },
+        "required_params": []
+      }
+    }
+  },
+  "connections": {
+    "sleep_until_at_plan_end_time": {
+      "input_expressions": {
+        "zto_maintenance_record_id": "{{$Event.data[\"zto_maintenance_record_id\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "trigger_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check",
+          "condition": "{{$Node[\"sleep_until_at_plan_end_time\"].output.status}} == \"ok\"",
+          "description": "maintenance has ended"
+        }
+      ]
+    },
+    "send_slack_notify_for_general": {
+      "input_expressions": {
+        "blocks": "{{$Node[\"generate_slack_blocks_for_meraki\"].output.blocks}}",
+        "channel_id": "C07C2RSGR8D"
+      },
+      "condition_branches": [
+        {
+          "next": "bad_end",
+          "condition": "{{$Node[\"send_slack_notify_for_general\"].output.task_id}}",
+          "description": "send slack notify for meraki"
+        }
+      ]
+    },
+    "generate_slack_blocks_for_meraki": {
+      "input_expressions": {
+        "slack_details": "{{$Node[\"collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check\"].output.slack_details}}"
+      },
+      "condition_branches": [
+        {
+          "next": "send_slack_notify_for_general",
+          "condition": "{{$Node[\"generate_slack_blocks_for_meraki\"].output.blocks}}",
+          "description": "generate slack blocks for meraki successfully"
+        }
+      ]
+    },
+    "update_zto_maintenance_record_for_meraki": {
+      "input_expressions": {
+        "zto_maintenance_record_id": "{{$Event.data[\"zto_maintenance_record_id\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "zto_maintenance_generate_general_n8n_flow_inputs",
+          "condition": "{{$Node[\"update_zto_maintenance_record_for_meraki\"].output.status}} == \"ok\"",
+          "description": "update zto maintenance record id in db"
+        }
+      ]
+    },
+    "zto_maintenance_generate_general_n8n_flow_inputs": {
+      "input_expressions": {
+        "region": "{{$Event.data[\"region\"]}}",
+        "requester": "{{$Event.data[\"requester\"]}}",
+        "device_name": "{{$Event.data[\"device_name\"]}}",
+        "device_type": "{{$Event.data[\"device_type\"]}}",
+        "network_name": "{{$Event.data[\"network_name\"]}}",
+        "maintenance_time": "{{$Event.data[\"maintenance_time\"]}}",
+        "business_justification": "{{$Event.data[\"business_justification\"]}}"
+      },
+      "condition_branches": [
+        {
+          "next": "trigger_n8n_update_networks_and_devices_tag_to_maintain",
+          "condition": "True",
+          "description": "generate general n8n flow inputs"
+        }
+      ]
+    },
+    "collect_n8n_update_networks_and_devices_tag_to_maintain": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"trigger_n8n_update_networks_and_devices_tag_to_maintain\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "sleep_until_at_plan_end_time",
+          "condition": "{{$Node[\"collect_n8n_update_networks_and_devices_tag_to_maintain\"].output.status}} == \"SUCCESS\"",
+          "description": "collect n8n flow for update networks and devices tag to maintain successfully"
+        }
+      ]
+    },
+    "trigger_n8n_update_networks_and_devices_tag_to_maintain": {
+      "input_expressions": {
+        "inputs": "{{$Node[\"zto_maintenance_generate_general_n8n_flow_inputs\"].output.general_inputs}}",
+        "task_name": "update_networks_and_devices_tag_to_maintain"
+      },
+      "condition_branches": [
+        {
+          "next": "collect_n8n_update_networks_and_devices_tag_to_maintain",
+          "condition": "{{$Node[\"trigger_n8n_update_networks_and_devices_tag_to_maintain\"].output.task_id}}",
+          "description": "trigger n8n flow for update networks and devices tag to maintain successfully"
+        }
+      ]
+    },
+    "collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check": {
+      "input_expressions": {
+        "task_id": "{{$Node[\"trigger_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check\"].output.task_id}}"
+      },
+      "condition_branches": [
+        {
+          "next": "generate_slack_blocks_for_meraki",
+          "condition": "{{$Node[\"collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check\"].output.status}} == \"SUCCESS\" and {{$Node[\"collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check\"].output.slack_details}}",
+          "description": "collect n8n flow for update networks and devices tag to prod and liveness check successfully and have some issues"
+        },
+        {
+          "next": "good_end",
+          "condition": "{{$Node[\"collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check\"].output.status}} == \"SUCCESS\" and not {{$Node[\"collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check\"].output.slack_details}}",
+          "description": "collect n8n flow for update networks and devices tag to prod and liveness check successfully and have no issue"
+        }
+      ]
+    },
+    "trigger_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check": {
+      "input_expressions": {
+        "inputs": "{{$Node[\"zto_maintenance_generate_general_n8n_flow_inputs\"].output.general_inputs}}",
+        "task_name": "update_networks_and_devices_tag_to_prod_and_liveness_check"
+      },
+      "condition_branches": [
+        {
+          "next": "collect_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check",
+          "condition": "{{$Node[\"trigger_n8n_update_networks_and_devices_tag_to_prod_and_liveness_check\"].output.task_id}}",
+          "description": "trigger n8n flow for update networks and devices tag to prod and liveness check successfully"
+        }
+      ]
+    }
+  },
+  "changes_from_v1": [
+    "No formula bugs: truthy conditions (slack_details, task_id, blocks) and `not` prefix all evaluate correctly in Go isTruthy. v2 is a clean re-deploy of v1."
+  ]
+}

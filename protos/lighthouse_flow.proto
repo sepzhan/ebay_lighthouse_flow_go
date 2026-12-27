@@ -1,0 +1,271 @@
+syntax = "proto3";
+
+package lighthouse_flow.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "lighthouse-flow-go/protos";
+
+service LighthouseFlow {
+
+  // ── event ──────────────────────────────────────────────────────────────────
+  rpc ListEvents(ListEventsRequest) returns (ListEventsResponse) {
+    option (google.api.http) = { get: "/v1/workflow/event" };
+  }
+  rpc GetEvent(GetEventRequest) returns (Event) {
+    option (google.api.http) = { get: "/v1/workflow/event/{id}" };
+  }
+  rpc CreateEvent(CreateEventRequest) returns (Event) {
+    option (google.api.http) = { post: "/v1/workflow/event" body: "*" };
+  }
+
+  // ── event_template ─────────────────────────────────────────────────────────
+  rpc ListEventTemplates(ListEventTemplatesRequest) returns (ListEventTemplatesResponse) {
+    option (google.api.http) = { get: "/v1/workflow/event-template" };
+  }
+  rpc GetEventTemplate(GetEventTemplateRequest) returns (EventTemplate) {
+    option (google.api.http) = { get: "/v1/workflow/event-template/{id}" };
+  }
+  rpc CreateEventTemplate(CreateEventTemplateRequest) returns (EventTemplate) {
+    option (google.api.http) = { post: "/v1/workflow/event-template" body: "*" };
+  }
+
+  // ── workflow ───────────────────────────────────────────────────────────────
+  rpc ListWorkflows(ListWorkflowsRequest) returns (ListWorkflowsResponse) {
+    option (google.api.http) = { get: "/v1/workflow/workflow" };
+  }
+  rpc GetWorkflow(GetWorkflowRequest) returns (Workflow) {
+    option (google.api.http) = { get: "/v1/workflow/workflow/{id}" };
+  }
+
+  // ── workflow_template ──────────────────────────────────────────────────────
+  rpc ListWorkflowTemplates(ListWorkflowTemplatesRequest) returns (ListWorkflowTemplatesResponse) {
+    option (google.api.http) = { get: "/v1/workflow/workflow-template" };
+  }
+  rpc GetWorkflowTemplate(GetWorkflowTemplateRequest) returns (WorkflowTemplate) {
+    option (google.api.http) = { get: "/v1/workflow/workflow-template/{id}" };
+  }
+  rpc CreateWorkflowTemplate(CreateWorkflowTemplateRequest) returns (WorkflowTemplate) {
+    option (google.api.http) = { post: "/v1/workflow/workflow-template" body: "*" };
+  }
+
+  // ── node ───────────────────────────────────────────────────────────────────
+  rpc ListNodes(ListNodesRequest) returns (ListNodesResponse) {
+    option (google.api.http) = { get: "/v1/workflow/node" };
+  }
+  rpc GetNode(GetNodeRequest) returns (Node) {
+    option (google.api.http) = { get: "/v1/workflow/node/{id}" };
+  }
+  rpc CreateNode(CreateNodeRequest) returns (Node) {
+    option (google.api.http) = { post: "/v1/workflow/node" body: "*" };
+  }
+
+  // ── node_operation ─────────────────────────────────────────────────────────
+  rpc ListNodeOperations(ListNodeOperationsRequest) returns (ListNodeOperationsResponse) {
+    option (google.api.http) = { get: "/v1/workflow/node-operation" };
+  }
+  rpc GetNodeOperation(GetNodeOperationRequest) returns (NodeOperation) {
+    option (google.api.http) = { get: "/v1/workflow/node-operation/{id}" };
+  }
+  rpc CreateNodeOperation(CreateNodeOperationRequest) returns (NodeOperation) {
+    option (google.api.http) = { post: "/v1/workflow/node-operation" body: "*" };
+  }
+}
+
+// ── event messages ─────────────────────────────────────────────────────────
+
+message ListEventsRequest {
+  int64  id         = 1;
+  string event_type = 2;
+}
+
+message ListEventsResponse {
+  int32          count   = 1;
+  repeated Event records = 2;
+}
+
+message GetEventRequest { int64 id = 1; }
+
+message CreateEventRequest {
+  string name            = 1;
+  string identified_info = 2;
+  string validated_data  = 3; // JSON text
+  string event_type      = 4;
+}
+
+message Event {
+  int64  id              = 1;
+  string name            = 2;
+  string identified_info = 3;
+  string validated_data  = 4; // JSON text
+  string event_type      = 5;
+  string created_at      = 6;
+  string last_updated    = 7;
+}
+
+// ── event_template messages ────────────────────────────────────────────────
+
+message ListEventTemplatesRequest {
+  int64  id     = 1;
+  string status = 2;
+}
+
+message ListEventTemplatesResponse {
+  int32                  count   = 1;
+  repeated EventTemplate records = 2;
+}
+
+message GetEventTemplateRequest { int64 id = 1; }
+
+message CreateEventTemplateRequest {
+  string name                      = 1;
+  string data_schema               = 2; // JSON text
+  string related_flow_templates    = 3; // JSON text (list of names)
+  string description               = 4;
+  string naming_template           = 5;
+  string identified_info_template  = 6;
+}
+
+message EventTemplate {
+  int64  id                       = 1;
+  string name                     = 2;
+  string data_schema              = 3; // JSON text
+  string related_flow_templates   = 4; // JSON text
+  string description              = 5;
+  string status                   = 6;
+  string naming_template          = 7;
+  string identified_info_template = 8;
+  string created_at               = 9;
+  string last_updated             = 10;
+}
+
+// ── workflow messages ──────────────────────────────────────────────────────
+
+message ListWorkflowsRequest {
+  int64  id     = 1;
+  string status = 2;
+}
+
+message ListWorkflowsResponse {
+  int32             count   = 1;
+  repeated Workflow records = 2;
+}
+
+message GetWorkflowRequest { int64 id = 1; }
+
+message Workflow {
+  int64  id               = 1;
+  string chains           = 2; // JSON text
+  string status           = 3;
+  string stop             = 4;
+  int64  flow_template_id = 5;
+  int64  event_id         = 6;
+  int64  duration         = 7;
+  string exit_info        = 8;
+  string created_at       = 9;
+  string last_updated     = 10;
+  string event_type       = 11; // joined from work_flow_event
+}
+
+// ── workflow_template messages ─────────────────────────────────────────────
+
+message ListWorkflowTemplatesRequest {
+  int64  id     = 1;
+  string status = 2;
+}
+
+message ListWorkflowTemplatesResponse {
+  int32                    count   = 1;
+  repeated WorkflowTemplate records = 2;
+}
+
+message GetWorkflowTemplateRequest { int64 id = 1; }
+
+message CreateWorkflowTemplateRequest {
+  string name                     = 1;
+  string nodes                    = 2; // JSON text
+  string stage_nodes_relations    = 3; // JSON text
+  string connections              = 4; // JSON text
+  string first_node_name          = 5;
+  string invoke_by                = 6;
+  string hidden_inputs_and_outputs = 7; // JSON text
+}
+
+message WorkflowTemplate {
+  int64  id                       = 1;
+  string name                     = 2;
+  string nodes                    = 3; // JSON text
+  string stage_nodes_relations    = 4; // JSON text
+  string connections              = 5; // JSON text
+  string first_node_name          = 6;
+  string invoke_by                = 7;
+  string status                   = 8;
+  int32  version                  = 9;
+  bool   is_enable                = 10;
+  string hidden_inputs_and_outputs = 11; // JSON text
+  string created_at               = 12;
+  string last_updated             = 13;
+}
+
+// ── node messages ──────────────────────────────────────────────────────────
+
+message ListNodesRequest {
+  int64  id     = 1;
+  string action = 2;
+}
+
+message ListNodesResponse {
+  int32         count   = 1;
+  repeated Node records = 2;
+}
+
+message GetNodeRequest { int64 id = 1; }
+
+message CreateNodeRequest {
+  string action        = 1;
+  string input_schema  = 2; // JSON text
+  string output_schema = 3; // JSON text
+}
+
+message Node {
+  int64  id            = 1;
+  string action        = 2;
+  string input_schema  = 3; // JSON text
+  string output_schema = 4; // JSON text
+  string created_at    = 5;
+  string last_updated  = 6;
+}
+
+// ── node_operation messages ────────────────────────────────────────────────
+
+message ListNodeOperationsRequest {
+  int64  id          = 1;
+  int64  workflow_id = 2;
+  string status      = 3;
+}
+
+message ListNodeOperationsResponse {
+  int32                   count   = 1;
+  repeated NodeOperation  records = 2;
+}
+
+message GetNodeOperationRequest { int64 id = 1; }
+
+message CreateNodeOperationRequest {
+  int64  workflow_id = 1;
+  int32  node_index  = 2;
+  string operation   = 3; // approve | reject | skip
+  string operator    = 4;
+}
+
+message NodeOperation {
+  int64  id             = 1;
+  int64  workflow_id    = 2;
+  int32  node_index     = 3;
+  string operation      = 4;
+  string operator       = 5;
+  string status         = 6;
+  string created_at     = 7;
+  string executed_at    = 8;
+  string execution_info = 9;
+}
